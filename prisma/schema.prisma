@@ -1,0 +1,101 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int          @id @default(autoincrement())
+  email           String       @unique
+  name            String?
+  introduction    String?
+  image           String?
+  resendApiKey    String?
+  resendFromEmail String?
+  resendToEmail   String?
+  isCurrent       Boolean?   @default(true)
+  positions       Position[]
+  techList        TechList[]
+  experience      Experience[]
+  education       Education[]
+  about           About[]
+  projects        Project[]
+}
+
+model Position {
+  id    Int    @id @default(autoincrement())
+  name  String
+  users User[]
+}
+
+model Experience {
+  id          Int        @id @default(autoincrement())
+  name        String
+  position    String
+  startDate   String
+  endDate     String
+  isCurrent   Boolean?    @default(false)
+  description String
+  techList    TechList[]
+  users       User[]
+}
+
+model TechList {
+  id         Int          @id @default(autoincrement())
+  name       String
+  image      String
+  type       String
+  users      User[]
+  experience Experience[]
+  tools      Tools[]
+  about      About[]
+  projects   Project[]
+}
+
+model Education {
+  id          Int    @id @default(autoincrement())
+  institution String
+  degree      String
+  startYear   Int
+  endYear     Int
+  users       User[]
+}
+
+model About {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String
+  tools       Tools[]
+  techList    TechList[]
+  users       User[]
+}
+
+model Tools {
+  id          Int        @id @default(autoincrement())
+  title       String?
+  description String?
+  cardVariant String?
+  techList    TechList[]
+  about       About[]
+}
+
+model Project {
+  id          Int        @id @default(autoincrement())
+  image       String
+  title       String
+  description String
+  type        String?
+  link        String?
+  techList    TechList[]
+  users       User[]
+}
