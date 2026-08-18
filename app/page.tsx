@@ -35,7 +35,14 @@ export default function HomePage() {
     <div
       id="top"
       className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} relative min-h-screen overflow-x-hidden`}
-      style={{ background: "#0a0b0e", color: "#f5f5f7", fontFamily: "var(--font-manrope), sans-serif" }}
+      style={
+        {
+          background: "#0a0b0e",
+          color: "#f5f5f7",
+          fontFamily: "var(--font-manrope), sans-serif",
+          "--font-mono": "var(--font-jetbrains-mono)",
+        } as React.CSSProperties
+      }
     >
       {/* grid texture */}
       <div
