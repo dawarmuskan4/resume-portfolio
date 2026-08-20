@@ -16,7 +16,7 @@ export default function PortfolioProjectsGrid({ projects }: PortfolioProjectsGri
           >
             {p.kicker}
           </div>
-          <div className="text-[19px] font-bold">{p.title}</div>
+          <div className="font-heading text-[19px] font-bold">{p.title}</div>
           <p className="text-sm leading-[1.65]" style={{ color: "rgba(245,245,247,0.68)" }}>
             {p.description}
           </p>

@@ -247,3 +247,19 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Portfolio page (#top) font overrides.
+   @theme inline substitutes the resolved value directly into compiled
+   utilities (e.g. .font-mono { font-family: var(--font-geist-mono) }), so a
+   runtime --font-mono/--font-sans custom-property override on an ancestor
+   does nothing. These scoped rules override the compiled declaration
+   directly, scoped to #top so /studio, /sign-in, /s/[subdomain] keep Geist. */
+#top .font-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+#top h1,
+#top h2,
+#top .font-heading {
+  font-family: var(--font-sora), sans-serif;
+}

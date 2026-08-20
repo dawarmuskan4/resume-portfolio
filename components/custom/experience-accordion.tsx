@@ -16,17 +16,20 @@ export default function ExperienceAccordion({ entries }: ExperienceAccordionProp
     <div className="flex flex-col gap-3.5">
       {entries.map((job, i) => {
         const isOpen = activeIndex === i;
+        const panelId = `experience-panel-${i}`;
         return (
           <GlassCard key={job.company} className="overflow-hidden">
             <button
               onClick={() => setActiveIndex((current) => nextActiveIndex(current, i))}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
               className="flex w-full cursor-pointer items-center justify-between gap-5 px-7 py-6.5 text-left"
             >
               <div className="flex flex-wrap items-baseline gap-4">
                 <span className="font-mono text-xs" style={{ color: "rgba(245,245,247,0.4)" }}>
                   {job.index}
                 </span>
-                <span className="text-xl font-bold">{job.role}</span>
+                <span className="font-heading text-xl font-bold">{job.role}</span>
                 <span className="text-sm" style={{ color: "rgba(245,245,247,0.55)" }}>
                   {job.company}
                 </span>
@@ -50,6 +53,8 @@ export default function ExperienceAccordion({ entries }: ExperienceAccordionProp
               </div>
             </button>
             <div
+              id={panelId}
+              aria-hidden={!isOpen}
               className="grid transition-[grid-template-rows] duration-350 ease-out"
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
             >

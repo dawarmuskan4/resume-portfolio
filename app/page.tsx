@@ -34,15 +34,12 @@ export default function HomePage() {
   return (
     <div
       id="top"
-      className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} relative min-h-screen overflow-x-hidden`}
-      style={
-        {
-          background: "#0a0b0e",
-          color: "#f5f5f7",
-          fontFamily: "var(--font-manrope), sans-serif",
-          "--font-mono": "var(--font-jetbrains-mono)",
-        } as React.CSSProperties
-      }
+      className={`${sora.variable} ${manrope.variable} ${jetbrainsMono.variable} relative min-h-screen overflow-x-clip`}
+      style={{
+        background: "#0a0b0e",
+        color: "#f5f5f7",
+        fontFamily: "var(--font-manrope), sans-serif",
+      }}
     >
       {/* grid texture */}
       <div
@@ -66,14 +63,14 @@ export default function HomePage() {
       <PortfolioNav />
 
       {/* HERO */}
-      <section className="relative z-1 mx-auto max-w-[1220px] px-12 pt-[130px] pb-[90px]">
+      <section className="relative z-1 mx-auto max-w-[1220px] px-6 pt-[130px] pb-[90px] md:px-12">
         <div className="grid items-end gap-10 md:grid-cols-[1.3fr_0.7fr]">
           <div>
             <div className="mb-[22px] font-mono text-[13px] tracking-[0.08em]" style={{ color: "#a9a0ff" }}>
               // FRONTEND ENGINEER — PUNE, INDIA
             </div>
             <h1
-              className="mb-6 animate-[fadeUp_0.7s_ease_both] text-[88px] leading-[0.96] font-extrabold tracking-[-0.03em]"
+              className="mb-6 animate-[fadeUp_0.7s_ease_both] text-[52px] leading-[0.96] font-extrabold tracking-[-0.03em] sm:text-[68px] md:text-[88px]"
               style={{ fontFamily: "var(--font-sora), sans-serif" }}
             >
               Muskan
@@ -98,7 +95,7 @@ export default function HomePage() {
       </section>
 
       {/* EXPERIENCE */}
-      <section id="experience" className="relative z-1 mx-auto max-w-[1220px] px-12 py-[90px]">
+      <section id="experience" className="relative z-1 mx-auto max-w-[1220px] px-6 py-[90px] md:px-12">
         <RevealSection className="mb-11 flex items-baseline gap-3.5">
           <span className="font-mono text-[13px]" style={{ color: "#a9a0ff" }}>
             01
@@ -111,7 +108,7 @@ export default function HomePage() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="relative z-1 mx-auto max-w-[1220px] px-12 py-[90px]">
+      <section id="projects" className="relative z-1 mx-auto max-w-[1220px] px-6 py-[90px] md:px-12">
         <RevealSection className="mb-11 flex items-baseline gap-3.5">
           <span className="font-mono text-[13px]" style={{ color: "#a9a0ff" }}>
             02
@@ -124,7 +121,7 @@ export default function HomePage() {
       </section>
 
       {/* TOOLKIT */}
-      <section id="toolkit" className="relative z-1 mx-auto max-w-[1220px] px-12 py-[90px]">
+      <section id="toolkit" className="relative z-1 mx-auto max-w-[1220px] px-6 py-[90px] md:px-12">
         <RevealSection className="mb-11 flex items-baseline gap-3.5">
           <span className="font-mono text-[13px]" style={{ color: "#a9a0ff" }}>
             03
@@ -137,7 +134,7 @@ export default function HomePage() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="relative z-1 mx-auto max-w-[1220px] px-12 py-[90px]">
+      <section id="contact" className="relative z-1 mx-auto max-w-[1220px] px-6 py-[90px] md:px-12">
         <RevealSection className="mb-11 flex items-baseline gap-3.5">
           <span className="font-mono text-[13px]" style={{ color: "#a9a0ff" }}>
             04

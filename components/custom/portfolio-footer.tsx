@@ -2,7 +2,7 @@ import { contactInfo } from "@/lib/portfolio-content";
 
 export default function PortfolioFooter() {
   return (
-    <footer className="relative z-1 mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-12 py-6">
+    <footer className="relative z-1 mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-6 py-6 md:px-12">
       <span className="font-mono text-[12.5px]" style={{ color: "rgba(245,245,247,0.45)" }}>
         © 2026 Muskan Dawar
       </span>
