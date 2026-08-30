@@ -19,8 +19,8 @@ export default function RotatingSubtitle({ titles, intervalMs = 2600 }: Rotating
 
   return (
     <h2
-      className="mb-[26px] min-h-[30px] font-mono text-[22px] font-medium"
-      style={{ color: "#c9c2ff" }}
+      className="font-serif-accent mb-[26px] min-h-[30px] text-[26px]"
+      style={{ color: "var(--portfolio-accent)" }}
     >
       {titles[index]}
     </h2>

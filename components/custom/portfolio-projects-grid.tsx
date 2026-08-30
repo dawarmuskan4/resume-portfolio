@@ -12,12 +12,12 @@ export default function PortfolioProjectsGrid({ projects }: PortfolioProjectsGri
         <GlassCard key={p.title} className="flex flex-col gap-3 p-[30px]">
           <div
             className="font-mono text-[11.5px] tracking-[0.06em] uppercase"
-            style={{ color: "rgba(245,245,247,0.45)" }}
+            style={{ color: "var(--portfolio-muted)" }}
           >
             {p.kicker}
           </div>
           <div className="font-heading text-[19px] font-bold">{p.title}</div>
-          <p className="text-sm leading-[1.65]" style={{ color: "rgba(245,245,247,0.68)" }}>
+          <p className="text-sm leading-[1.65]" style={{ color: "var(--portfolio-fg)", opacity: 0.8 }}>
             {p.description}
           </p>
           <div className="mt-1.5 flex flex-wrap gap-2">
@@ -25,11 +25,10 @@ export default function PortfolioProjectsGrid({ projects }: PortfolioProjectsGri
               <span
                 key={tag}
                 className="rounded-full px-2.5 py-1.5 font-mono text-[11.5px]"
-                style={
-                  p.flagship
-                    ? { background: "rgba(124,108,246,0.15)", color: "#c9c2ff" }
-                    : { background: "rgba(255,255,255,0.06)", color: "rgba(245,245,247,0.7)" }
-                }
+                style={{
+                  border: "1px solid var(--portfolio-surface-border)",
+                  color: p.flagship ? "var(--portfolio-accent)" : "var(--portfolio-fg)",
+                }}
               >
                 {tag}
               </span>
@@ -41,7 +40,7 @@ export default function PortfolioProjectsGrid({ projects }: PortfolioProjectsGri
               target="_blank"
               rel="noopener noreferrer"
               className="mt-1 text-[13.5px] font-semibold"
-              style={{ color: "#c9c2ff" }}
+              style={{ color: "var(--portfolio-accent)" }}
             >
               View →
             </a>

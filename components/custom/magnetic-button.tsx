@@ -27,17 +27,15 @@ export default function MagneticButton({
       target={target}
       rel={rel}
       className={cn(
-        "inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-[15px] font-medium",
-        "transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5",
-        variant === "solid"
-          ? "font-bold text-[#0a0b0e] hover:shadow-[0_12px_28px_-10px_rgba(124,108,246,0.55)]"
-          : "border border-white/[0.18] text-[#f5f5f7] hover:shadow-[0_12px_28px_-10px_rgba(124,108,246,0.55)]",
+        "inline-flex items-center justify-center rounded-full px-6 py-3.5 text-[15px] font-bold",
+        "transition-transform duration-200 hover:-translate-y-0.5",
+        variant === "outline" && "border",
         className
       )}
       style={
         variant === "solid"
-          ? { background: "linear-gradient(135deg, #7c6cf6, #6a5af0)" }
-          : undefined
+          ? { background: "var(--portfolio-accent)", color: "var(--portfolio-bg)" }
+          : { borderColor: "var(--portfolio-fg)", color: "var(--portfolio-fg)" }
       }
     >
       {children}

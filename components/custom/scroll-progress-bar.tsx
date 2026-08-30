@@ -24,7 +24,7 @@ export default function ScrollProgressBar() {
     <div
       ref={barRef}
       className="fixed top-0 left-0 z-70 h-[2px] w-0"
-      style={{ background: "linear-gradient(90deg, #7c6cf6, #22d3ee)" }}
+      style={{ background: "var(--portfolio-accent)" }}
     />
   );
 }

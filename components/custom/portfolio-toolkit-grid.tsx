@@ -17,7 +17,8 @@ export default function PortfolioToolkitGrid({ groups, education }: PortfolioToo
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full bg-white/[0.06] px-2.5 py-1.5 font-mono text-[11.5px]"
+                  className="rounded-full px-2.5 py-1.5 font-mono text-[11.5px]"
+                  style={{ border: "1px solid var(--portfolio-surface-border)" }}
                 >
                   {item}
                 </span>
@@ -27,16 +28,16 @@ export default function PortfolioToolkitGrid({ groups, education }: PortfolioToo
         ))}
       </div>
 
-      <GlassCard className="flex flex-wrap items-center justify-between gap-3 border border-white/[0.09] bg-white/[0.03] px-7 py-6">
+      <GlassCard className="flex flex-wrap items-center justify-between gap-3 px-7 py-6">
         <div>
           <div className="font-heading text-base font-bold">{education.degree}</div>
-          <div className="mt-1 text-[13px]" style={{ color: "rgba(245,245,247,0.5)" }}>
+          <div className="mt-1 text-[13px]" style={{ color: "var(--portfolio-muted)" }}>
             {education.school}
           </div>
         </div>
         <div
           className="flex items-center gap-3 font-mono text-[12.5px]"
-          style={{ color: "rgba(245,245,247,0.55)" }}
+          style={{ color: "var(--portfolio-muted)" }}
         >
           <span>{education.years}</span>
           <span>·</span>

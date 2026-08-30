@@ -235,6 +235,15 @@
   }
 }
 
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
@@ -261,5 +270,32 @@
 #top h1,
 #top h2,
 #top .font-heading {
-  font-family: var(--font-sora), sans-serif;
+  font-family: var(--font-archivo-black), sans-serif;
+}
+
+#top .font-serif-accent {
+  font-family: var(--font-playfair), serif;
+  font-style: italic;
+}
+
+/* Portfolio color tokens — eszterbial.com-style literal bg/fg swap.
+   Light is the default; .dark (set on <html> by next-themes) flips it. */
+#top {
+  --portfolio-bg: #e6e1dd;
+  --portfolio-fg: #1a1a1a;
+  --portfolio-muted: rgba(26, 26, 26, 0.62);
+  --portfolio-surface: #ffffff;
+  --portfolio-surface-border: rgba(26, 26, 26, 0.12);
+  --portfolio-accent: #0000ee;
+  --portfolio-line: #c9c0b8;
+}
+
+.dark #top {
+  --portfolio-bg: #1a1a1a;
+  --portfolio-fg: #e6e1dd;
+  --portfolio-muted: rgba(230, 225, 221, 0.62);
+  --portfolio-surface: #252422;
+  --portfolio-surface-border: rgba(230, 225, 221, 0.12);
+  --portfolio-accent: #6a6aff;
+  --portfolio-line: #4a463f;
 }

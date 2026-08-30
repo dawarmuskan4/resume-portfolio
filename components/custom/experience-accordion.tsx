@@ -26,25 +26,26 @@ export default function ExperienceAccordion({ entries }: ExperienceAccordionProp
               className="flex w-full cursor-pointer items-center justify-between gap-5 px-7 py-6.5 text-left"
             >
               <div className="flex flex-wrap items-baseline gap-4">
-                <span className="font-mono text-xs" style={{ color: "rgba(245,245,247,0.4)" }}>
+                <span className="font-mono text-xs" style={{ color: "var(--portfolio-muted)" }}>
                   {job.index}
                 </span>
                 <span className="font-heading text-xl font-bold">{job.role}</span>
-                <span className="text-sm" style={{ color: "rgba(245,245,247,0.55)" }}>
+                <span className="text-sm" style={{ color: "var(--portfolio-muted)" }}>
                   {job.company}
                 </span>
               </div>
               <div className="flex flex-shrink-0 items-center gap-4.5">
                 <span
                   className="font-mono text-[12.5px] whitespace-nowrap"
-                  style={{ color: "rgba(245,245,247,0.45)" }}
+                  style={{ color: "var(--portfolio-muted)" }}
                 >
                   {job.dates}
                 </span>
                 <span
-                  className="flex h-6.5 w-6.5 items-center justify-center rounded-full border border-white/20 text-[15px] transition-transform duration-300"
+                  className="flex h-6.5 w-6.5 items-center justify-center rounded-full text-[15px] transition-transform duration-300"
                   style={{
-                    color: "#c9c2ff",
+                    color: "var(--portfolio-accent)",
+                    border: "1px solid var(--portfolio-surface-border)",
                     transform: isOpen ? "rotate(45deg)" : "rotate(0deg)",
                   }}
                 >
@@ -61,7 +62,7 @@ export default function ExperienceAccordion({ entries }: ExperienceAccordionProp
               <div className="min-h-0 overflow-hidden">
                 <ul
                   className="mx-7 mb-7 flex max-w-[720px] flex-col gap-2.5 pl-4.5 text-[14.5px] leading-[1.65]"
-                  style={{ color: "rgba(245,245,247,0.72)" }}
+                  style={{ color: "var(--portfolio-fg)", opacity: 0.85 }}
                 >
                   {job.bullets.map((b) => (
                     <li key={b}>{b}</li>
