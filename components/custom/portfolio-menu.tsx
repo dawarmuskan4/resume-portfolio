@@ -17,16 +17,11 @@ export default function PortfolioMenu() {
     <>
       <a
         href="#top"
-        className="font-heading fixed top-6 left-6 z-50 text-[11px] leading-[1.35] font-black tracking-[0.02em] uppercase sm:top-8 sm:left-8"
+        aria-label="Muskan Dawar — home"
+        className="font-heading fixed top-6 left-6 z-50 text-[28px] leading-none font-black tracking-[-0.03em] lowercase sm:top-8 sm:left-8"
         style={{ color: "var(--portfolio-fg)" }}
       >
-        Portfolio
-        <br />
-        of
-        <br />
-        Muskan
-        <br />
-        Dawar
+        md<span style={{ color: "var(--portfolio-accent)" }}>.</span>
       </a>
 
       <button

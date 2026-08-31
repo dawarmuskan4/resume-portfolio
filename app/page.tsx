@@ -7,10 +7,10 @@ import PortfolioFooter from "@/components/custom/portfolio-footer";
 import MagneticButton from "@/components/custom/magnetic-button";
 import RotatingSubtitle from "@/components/custom/rotating-subtitle";
 import RotatingBadge from "@/components/custom/rotating-badge";
-import ExperienceAccordion from "@/components/custom/experience-accordion";
+import ExperienceTimeline from "@/components/custom/experience-timeline";
 import PortfolioProjectsGrid from "@/components/custom/portfolio-projects-grid";
 import PortfolioToolkitGrid from "@/components/custom/portfolio-toolkit-grid";
-import PortfolioContactForm from "@/components/custom/portfolio-contact-form";
+import ContactIconRow from "@/components/custom/contact-icon-row";
 import PageLoader from "@/components/custom/page-loader";
 import { ThemeToggle } from "@/components/custom/theme-toggle";
 import { formatStat } from "@/lib/portfolio-motion";
@@ -123,7 +123,7 @@ export default function HomePage() {
             </span>
             <h2 className="font-heading text-4xl font-black tracking-[-0.02em]">Where I&apos;ve worked</h2>
           </RevealSection>
-          <ExperienceAccordion entries={experience} />
+          <ExperienceTimeline entries={experience} />
         </section>
 
         {/* PROJECTS */}
@@ -159,23 +159,12 @@ export default function HomePage() {
             </span>
             <h2 className="font-heading text-4xl font-black tracking-[-0.02em]">Let&apos;s work together</h2>
           </RevealSection>
-          <div className="grid items-start gap-14 md:grid-cols-[1fr_1.3fr]">
-            <div className="flex flex-col gap-4.5 text-[15px]">
-              <a href={`mailto:${contactInfo.email}`} style={{ color: "var(--portfolio-fg)" }}>
-                {contactInfo.email}
-              </a>
-              <a href={`tel:${contactInfo.phoneHref}`} style={{ color: "var(--portfolio-fg)" }}>
-                {contactInfo.phone}
-              </a>
-              <span style={{ color: "var(--portfolio-muted)" }}>{contactInfo.location}</span>
-              <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: "var(--portfolio-fg)" }}>
-                linkedin.com/in/dawarmuskan4
-              </a>
-              <a href={contactInfo.github} target="_blank" rel="noopener noreferrer" style={{ color: "var(--portfolio-fg)" }}>
-                github.com/dawarmuskan4
-              </a>
-            </div>
-            <PortfolioContactForm />
+          <p className="mb-8 max-w-[520px] text-[16.5px] leading-[1.7]" style={{ color: "var(--portfolio-fg)", opacity: 0.78 }}>
+            Reach out directly — every icon below opens straight into your mail, phone, LinkedIn, or GitHub app.
+          </p>
+          <ContactIconRow />
+          <div className="mt-6 text-[13px]" style={{ color: "var(--portfolio-muted)" }}>
+            {contactInfo.location}
           </div>
         </section>
 
