@@ -9,7 +9,7 @@ type PortfolioToolkitGridProps = {
 export default function PortfolioToolkitGrid({ groups, education }: PortfolioToolkitGridProps) {
   return (
     <>
-      <div className="mb-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((group) => (
           <GlassCard key={group.title} className="p-[26px]">
             <div className="font-heading mb-3.5 text-[15px] font-bold">{group.title}</div>
