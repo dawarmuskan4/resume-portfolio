@@ -39,7 +39,7 @@ export const experience: ExperienceEntry[] = [
     company: "Zensar Technologies · Pune, Maharashtra",
     dates: "Nov 2026 – Present",
     bullets: [
-      "Frontend engineer on a large-scale retail platform for Macy's, building with React in a micro-frontend architecture.",
+      "Frontend engineer on a large-scale enterprise retail platform for a leading US retailer, building with React in a micro-frontend architecture.",
       "Developing UI against the ARC design model and documenting components in Storybook.",
     ],
   },
