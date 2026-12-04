@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import GlassCard from "./glass-card";
 import type { ExperienceEntry } from "@/lib/portfolio-content";
 
 type ExperienceTimelineProps = {
@@ -62,7 +61,7 @@ export default function ExperienceTimeline({ entries }: ExperienceTimelineProps)
     <div className="relative">
       <div
         className="absolute top-0 bottom-0 left-[15px] w-px md:left-1/2 md:-translate-x-1/2"
-        style={{ background: "var(--portfolio-surface-border)" }}
+        style={{ background: "var(--portfolio-line)", width: 2 }}
       />
       <div className="flex flex-col gap-10">
         {entries.map((job, i) => {
@@ -78,8 +77,8 @@ export default function ExperienceTimeline({ entries }: ExperienceTimelineProps)
               } grid grid-cols-[32px_1fr] gap-x-6 md:grid-cols-[1fr_32px_1fr] md:gap-x-10`}
             >
               <div
-                className="col-start-1 mt-1.5 h-3.5 w-3.5 justify-self-center rounded-full md:col-start-2"
-                style={{ background: "var(--portfolio-accent)", boxShadow: "0 0 0 4px var(--portfolio-bg)" }}
+                className="col-start-1 mt-7 h-4 w-4 justify-self-center rounded-full md:col-start-2"
+                style={{ background: "var(--portfolio-cyan)", boxShadow: "0 0 0 5px var(--portfolio-bg), 0 0 0 7px var(--portfolio-line)" }}
               />
               <div className={`col-start-2 ${onRight ? "md:col-start-3" : "md:col-start-1"}`}>
                 <ExperienceCard job={job} />
@@ -94,25 +93,17 @@ export default function ExperienceTimeline({ entries }: ExperienceTimelineProps)
 
 function ExperienceCard({ job }: { job: ExperienceEntry }) {
   return (
-    <GlassCard className="p-6">
-      <div className="mb-1 flex flex-wrap items-baseline gap-3">
-        <span className="font-mono text-xs" style={{ color: "var(--portfolio-muted)" }}>
-          {job.index}
-        </span>
-        <span className="font-heading text-xl font-bold">{job.role}</span>
+    <div className="felt-card p-7">
+      <h3 className="font-heading text-[22px] leading-tight font-bold">{job.role}</h3>
+      <div className="mt-1.5 mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[14.5px]" style={{ color: "var(--portfolio-muted)" }}>
+        <span className="font-semibold" style={{ color: "var(--portfolio-accent)" }}>{job.company}</span>
+        <span className="whitespace-nowrap">{job.dates}</span>
       </div>
-      <div className="mb-3 flex flex-wrap items-baseline gap-3 text-sm" style={{ color: "var(--portfolio-muted)" }}>
-        <span>{job.company}</span>
-        <span className="font-mono text-[12.5px] whitespace-nowrap">{job.dates}</span>
-      </div>
-      <ul
-        className="flex flex-col gap-2 pl-4.5 text-[14.5px] leading-[1.65]"
-        style={{ color: "var(--portfolio-fg)", opacity: 0.85 }}
-      >
+      <ul className="flex list-disc flex-col gap-2 pl-4.5 text-[15px] leading-[1.65] marker:text-[var(--portfolio-cyan)]" style={{ color: "var(--portfolio-fg)", opacity: 0.86 }}>
         {job.bullets.map((b) => (
           <li key={b}>{b}</li>
         ))}
       </ul>
-    </GlassCard>
+    </div>
   );
 }

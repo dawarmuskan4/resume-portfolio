@@ -29,7 +29,7 @@ Inspired by a motionsites.ai template (dark, silver-gradient headings, pill butt
 - **Alignment**: hero container is 1220px, the same as other sections.
 - **Projects** (`portfolio-projects-grid.tsx`): stacked sticky numbered cards per group; "Live project" pill when there is a link.
 - **Experience** (`experience-timeline.tsx`): entries reveal one by one with a slow eased auto-scroll (1.4s fade, 1.6s scroll).
-- **Loader** (`page-loader.tsx`): 3.6s count, eased.
+- **Loader** (`page-loader.tsx`): back to the original 1.2s linear count (slow 3.6s version removed).
 - **Skills** (`portfolio-toolkit-grid.tsx`): numbered full-width rows.
 - **Education**: own section 05; Contact is 06, with icons in one row on the right and new copy.
 

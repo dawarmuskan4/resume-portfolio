@@ -6,7 +6,7 @@ export default function PortfolioFooter() {
       className="relative z-1 mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-3 px-6 py-6 md:px-12"
       style={{ borderTop: "1px solid var(--portfolio-surface-border)" }}
     >
-      <span className="font-mono text-[12.5px]" style={{ color: "var(--portfolio-muted)" }}>
+      <span className="text-[14px]" style={{ color: "var(--portfolio-muted)" }}>
         © 2026 Muskan Dawar
       </span>
       <div className="flex gap-5 text-sm">
