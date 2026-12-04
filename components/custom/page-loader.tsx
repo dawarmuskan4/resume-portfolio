@@ -8,18 +8,18 @@ export default function PageLoader() {
   const [hide, setHide] = useState(false);
 
   useEffect(() => {
-    const duration = 1200;
+    const duration = 3600;
     const start = performance.now();
     let frame: number;
 
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
-      setPct(Math.round(p * 100));
+      setPct(Math.round((1 - Math.pow(1 - p, 2)) * 100)); // ease-out: slows near 100
       if (p < 1) {
         frame = requestAnimationFrame(tick);
       } else {
         setDone(true);
-        setTimeout(() => setHide(true), 450);
+        setTimeout(() => setHide(true), 900);
       }
     };
     frame = requestAnimationFrame(tick);
@@ -31,7 +31,7 @@ export default function PageLoader() {
   return (
     <div
       aria-hidden
-      className="fixed inset-0 z-[200] flex items-end justify-end p-8 transition-opacity duration-[450ms]"
+      className="fixed inset-0 z-[200] flex items-end justify-end p-8 transition-opacity duration-[900ms]"
       style={{
         background: "var(--portfolio-bg)",
         opacity: done ? 0 : 1,

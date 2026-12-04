@@ -11,6 +11,7 @@ import ExperienceTimeline from "@/components/custom/experience-timeline";
 import PortfolioProjectsGrid from "@/components/custom/portfolio-projects-grid";
 import PortfolioToolkitGrid from "@/components/custom/portfolio-toolkit-grid";
 import ContactIconRow from "@/components/custom/contact-icon-row";
+import MosaicPortrait from "@/components/custom/mosaic-portrait";
 import PageLoader from "@/components/custom/page-loader";
 import { ThemeToggle } from "@/components/custom/theme-toggle";
 import { formatStat } from "@/lib/portfolio-motion";
@@ -57,15 +58,16 @@ export default function HomePage() {
 
         <ScrollProgressBar />
         <PortfolioMenu />
-        <ThemeToggle className="fixed bottom-6 left-6 z-50 rounded-full sm:bottom-8 sm:left-8" />
+        <ThemeToggle className="fixed top-6 right-[112px] z-50 rounded-full sm:top-8 sm:right-[132px]" />
 
         {/* HERO */}
-        <section className="relative z-1 mx-auto flex min-h-screen max-w-[1400px] flex-col justify-center px-6 pt-[140px] pb-[90px] md:px-12">
+        <section className="relative z-1 mx-auto flex min-h-screen max-w-[1220px] flex-col justify-center px-6 pt-[140px] pb-[90px] md:px-12">
+          <MosaicPortrait />
           <div
             className="mb-[22px] font-mono text-[13px] tracking-[0.08em]"
             style={{ color: "var(--portfolio-muted)" }}
           >
-            {"// FRONTEND ENGINEER — PUNE, INDIA"}
+            {"// SENIOR SOFTWARE ENGINEER — PUNE, INDIA"}
           </div>
           <h1
             className="font-heading mb-6 animate-[fadeUp_0.7s_ease_both] text-[16vw] leading-[0.86] font-black tracking-[-0.02em] sm:text-[13vw] md:text-[10.5vw]"
@@ -148,23 +150,57 @@ export default function HomePage() {
             </span>
             <h2 className="font-heading text-4xl font-black tracking-[-0.02em]">Skills</h2>
           </RevealSection>
-          <PortfolioToolkitGrid groups={toolkitGroups} education={education} />
+          <PortfolioToolkitGrid groups={toolkitGroups} />
+        </section>
+
+        {/* EDUCATION */}
+        <section id="education" className="relative z-1 mx-auto max-w-[1220px] px-6 py-[90px] md:px-12">
+          <RevealSection className="mb-11 flex items-baseline gap-3.5">
+            <span className="font-mono text-[13px]" style={{ color: "var(--portfolio-accent)" }}>
+              05
+            </span>
+            <h2 className="font-heading text-4xl font-black tracking-[-0.02em]">Education</h2>
+          </RevealSection>
+          <div
+            className="flex flex-wrap items-end justify-between gap-6 rounded-[32px] p-7 sm:p-10"
+            style={{ border: "1.5px solid var(--portfolio-fg)" }}
+          >
+            <div className="max-w-[640px]">
+              <div className="font-mono text-[12px] tracking-[0.08em] uppercase" style={{ color: "var(--portfolio-muted)" }}>
+                {education.years}
+              </div>
+              <h3 className="font-heading mt-3 text-2xl leading-tight sm:text-3xl">{education.degree}</h3>
+              <p className="mt-3 text-[15px]" style={{ color: "var(--portfolio-muted)" }}>
+                {education.school}
+              </p>
+            </div>
+            <div className="font-heading text-4xl sm:text-5xl" style={{ color: "var(--portfolio-accent)" }}>
+              {education.gpa.replace("CGPA ", "")}
+              <span className="ml-2 font-mono text-[12px] tracking-[0.08em] uppercase" style={{ color: "var(--portfolio-muted)" }}>
+                CGPA
+              </span>
+            </div>
+          </div>
         </section>
 
         {/* CONTACT */}
         <section id="contact" className="relative z-1 mx-auto max-w-[1220px] px-6 py-[90px] md:px-12">
           <RevealSection className="mb-11 flex items-baseline gap-3.5">
             <span className="font-mono text-[13px]" style={{ color: "var(--portfolio-accent)" }}>
-              05
+              06
             </span>
             <h2 className="font-heading text-4xl font-black tracking-[-0.02em]">Let&apos;s work together</h2>
           </RevealSection>
-          <p className="mb-8 max-w-[520px] text-[16.5px] leading-[1.7]" style={{ color: "var(--portfolio-fg)", opacity: 0.78 }}>
-            Reach out directly — every icon below opens straight into your mail, phone, LinkedIn, or GitHub app.
-          </p>
-          <ContactIconRow />
-          <div className="mt-6 text-[13px]" style={{ color: "var(--portfolio-muted)" }}>
-            {contactInfo.location}
+          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="max-w-[520px] text-[16.5px] leading-[1.7]" style={{ color: "var(--portfolio-fg)", opacity: 0.78 }}>
+                Have a project, a role, or an idea in mind? Say hello — I'd love to hear about it.
+              </p>
+              <div className="mt-6 text-[13px]" style={{ color: "var(--portfolio-muted)" }}>
+                {contactInfo.location}
+              </div>
+            </div>
+            <ContactIconRow />
           </div>
         </section>
 

@@ -30,6 +30,7 @@ export default function MagneticButton({
         "inline-flex items-center justify-center rounded-full px-6 py-3.5 text-[15px] font-bold",
         "transition-transform duration-200 hover:-translate-y-0.5",
         variant === "outline" && "border",
+        variant === "solid" && "pill-solid",
         className
       )}
       style={
