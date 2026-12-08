@@ -1,49 +1,48 @@
-import GlassCard from "./glass-card";
 import type { ToolkitGroup } from "@/lib/portfolio-content";
 
 type PortfolioToolkitGridProps = {
   groups: ToolkitGroup[];
-  education: { degree: string; school: string; years: string; gpa: string };
 };
 
-export default function PortfolioToolkitGrid({ groups, education }: PortfolioToolkitGridProps) {
+// One endless line of skill pills inside a felt card (same card as Education), each group led by
+// its name in small muted text. Hover pauses it. Two identical copies so translateX(-100% - gap)
+// loops seamlessly (keyframes `marquee` in globals.css). Skills already shown in an earlier group are skipped.
+export default function PortfolioToolkitGrid({ groups }: PortfolioToolkitGridProps) {
+  const seen = new Set<string>();
+  const line = groups.map((g) => ({ title: g.title, items: g.items.filter((s) => !seen.has(s) && seen.add(s)) }));
+  const count = seen.size;
+
   return (
-    <>
-      <div className="mb-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {groups.map((group) => (
-          <GlassCard key={group.title} className="p-[26px]">
-            <div className="font-heading mb-3.5 text-[15px] font-bold">{group.title}</div>
-            <div className="flex flex-wrap gap-1.5">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full px-2.5 py-1.5 font-mono text-[11.5px]"
-                  style={{ border: "1px solid var(--portfolio-surface-border)" }}
-                >
-                  {item}
+    <div className="felt-card overflow-hidden py-7 sm:py-8">
+      <div
+        className="skill-row group flex [--gap:0.5rem] [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
+        style={{ "--duration": `${count * 2.4}s` } as React.CSSProperties}
+      >
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            aria-hidden={copy === 1}
+            className="flex shrink-0 animate-marquee items-center gap-[var(--gap)] pr-[var(--gap)] group-hover:[animation-play-state:paused]"
+          >
+            {line.map((g) => (
+              <li key={g.title} className="flex items-center gap-[var(--gap)]">
+                <span className="mr-1 ml-6 text-[13px] font-medium whitespace-nowrap first:ml-0" style={{ color: "var(--portfolio-muted)" }}>
+                  {g.title}
                 </span>
-              ))}
-            </div>
-          </GlassCard>
+                {g.items.map((s) => (
+                  <span
+                    key={s}
+                    className="cursor-default rounded-full px-4 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 hover:bg-[var(--portfolio-cyan)] hover:text-white"
+                    style={{ background: "var(--portfolio-chip)", color: "var(--portfolio-chip-fg)" }}
+                  >
+                    {s}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
         ))}
       </div>
-
-      <GlassCard className="flex flex-wrap items-center justify-between gap-3 px-7 py-6">
-        <div>
-          <div className="font-heading text-base font-bold">{education.degree}</div>
-          <div className="mt-1 text-[13px]" style={{ color: "var(--portfolio-muted)" }}>
-            {education.school}
-          </div>
-        </div>
-        <div
-          className="flex items-center gap-3 font-mono text-[12.5px]"
-          style={{ color: "var(--portfolio-muted)" }}
-        >
-          <span>{education.years}</span>
-          <span>·</span>
-          <span>{education.gpa}</span>
-        </div>
-      </GlassCard>
-    </>
+    </div>
   );
 }

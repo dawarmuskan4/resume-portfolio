@@ -46,7 +46,7 @@ const LINKS = [
 
 export default function ContactIconRow() {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-nowrap gap-3">
       {LINKS.map((link) => (
         <a
           key={link.label}

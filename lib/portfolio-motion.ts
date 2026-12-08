@@ -24,7 +24,7 @@ export function formatStat(
   kind: "years" | "users" | "rerender",
   value: number
 ): string {
-  if (kind === "years") return value.toFixed(1) + "+";
+  if (kind === "years") return String(Number(value.toFixed(1))) + "+"; // 3 -> "3+", 2.5 -> "2.5+"
   if (kind === "users") return Math.round(value).toLocaleString() + "+";
   return "~" + Math.round(value) + "%";
 }

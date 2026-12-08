@@ -73,3 +73,18 @@ Type is used at extreme size contrast: body/label text is small and tightly trac
 - Serif accent: **Playfair Display**.
 - Body/UI font: **Geist**.
 - Built as a mostly static, animation-heavy marketing/portfolio site (per its own copy: "DEVELOP AND DEPLOY STATIC WEBSITES" is listed as one of Eszter's own services).
+
+---
+
+# Current design direction (Dec 2026, branch `design-dark`)
+
+The eszterbial notes above were the previous reference. The current direction is based on a motionsites.ai portfolio template:
+
+- **Dark default:** pure black background, near-white text, silver gradient on h1/h2, cyan accent `#3ddcf2`, cyan→green gradient pill buttons with dark text.
+- **Light option:** off-white `#f6f5f2`, ink gradient headings, teal accent `#0e7490`, teal gradient pills.
+- **Hero:** pixelated canvas portrait of the owner (`components/custom/mosaic-portrait.tsx`), tiles fly in and react to cursor and scroll. Rejected alternatives: line-art edge drawing, photo cut-out with glowing outline, tile outlines.
+- **Projects:** stacked sticky outline cards with big numbers, grouped Independent / Anervea / United We Care.
+- **Skills:** numbered full-width rows. **Education:** its own large outline card.
+- **Motion:** slow and smooth is preferred (3.6s loader, slow experience reveal).
+
+Tokens live in `app/globals.css` under `#top` and `.dark #top`. See `HANDOVER.md` for status and open items.
