@@ -187,18 +187,18 @@ function Photo({ p }: { p: ProjectEntry }) {
   return (
     <div className="felt-card p-3 sm:p-4" style={{ background: "var(--portfolio-surface)" }}>
       <div
-        className="relative flex min-h-[230px] flex-col justify-end rounded-[20px] p-6 text-white sm:min-h-[260px] sm:p-8"
-        style={{ background: "linear-gradient(160deg, #00b4d4 0%, #00a0bc 55%, #00788c 100%)" }}
+        className="relative flex min-h-[230px] flex-col justify-end rounded-[20px] p-6 sm:min-h-[260px] sm:p-8"
+        style={{ background: "var(--portfolio-chip)" }}
       >
-        <div className="absolute top-6 left-6 text-[14px] font-semibold opacity-85 sm:top-8 sm:left-8">{where}</div>
+        <div className="absolute top-6 left-6 text-[14px] font-semibold sm:top-8 sm:left-8" style={{ color: "var(--portfolio-chip-fg)" }}>{where}</div>
         {p.stat && (
-          <div className="absolute top-5 right-5 rounded-2xl bg-white/15 px-4 py-2.5 text-right backdrop-blur-sm sm:top-7 sm:right-7">
-            <div className="font-heading text-[24px] leading-none font-extrabold whitespace-nowrap sm:text-[28px]">{p.stat.value}</div>
-            <div className="mt-1 text-[12px] opacity-85">{p.stat.label}</div>
+          <div className="absolute top-5 right-5 rounded-2xl px-4 py-2.5 text-right sm:top-7 sm:right-7" style={{ background: "var(--portfolio-surface)" }}>
+            <div className="font-heading text-[24px] leading-none font-extrabold whitespace-nowrap sm:text-[28px]" style={{ color: "var(--portfolio-accent)" }}>{p.stat.value}</div>
+            <div className="mt-1 text-[12px]" style={{ color: "var(--portfolio-muted)" }}>{p.stat.label}</div>
           </div>
         )}
         <h3 className="font-heading text-[32px] leading-[1.05] font-bold sm:text-[44px]">{name}</h3>
-        {subtitle && <div className="mt-2 text-[15px] font-medium opacity-90 sm:text-[16px]">{subtitle}</div>}
+        {subtitle && <div className="mt-2 text-[15px] font-medium sm:text-[16px]" style={{ color: "var(--portfolio-muted)" }}>{subtitle}</div>}
       </div>
       <div className="px-3 pt-6 pb-3 sm:px-4">
         <p className="text-[15.5px] leading-[1.7]" style={{ opacity: 0.86 }}>

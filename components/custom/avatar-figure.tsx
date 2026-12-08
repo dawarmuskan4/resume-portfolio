@@ -16,7 +16,8 @@ const EYES = [
 const MOVE_X = 7.5, MOVE_Y = 4;
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-export default function AvatarFigure({ className = "" }: { className?: string }) {
+// src: same 1024×1280 framing, so EYES still line up (avatar-cutout.webp = cyan keyed out).
+export default function AvatarFigure({ className = "", src = IMG.src }: { className?: string; src?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function AvatarFigure({ className = "" }: { className?: string })
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={IMG.src} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />
+          <img src={src} alt="" className="absolute inset-0 h-full w-full select-none" draggable={false} />
           {EYES.map((e, k) => (
             <div
               key={k}
@@ -78,7 +79,7 @@ export default function AvatarFigure({ className = "" }: { className?: string })
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={IMG.src} alt="" draggable={false} className="absolute max-w-none"
+                  src={src} alt="" draggable={false} className="absolute max-w-none"
                   style={{
                     width: pct(IMG.w, 2 * e.hw), height: pct(IMG.h, 2 * e.hh),
                     left: `-${pct(e.cx - e.hw, 2 * e.hw)}`, top: `-${pct(e.cy - e.hh, 2 * e.hh)}`,

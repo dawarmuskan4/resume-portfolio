@@ -9,6 +9,7 @@ import PortfolioProjectsGrid from "@/components/custom/portfolio-projects-grid";
 import PortfolioToolkitGrid from "@/components/custom/portfolio-toolkit-grid";
 import SectionIntro from "@/components/custom/section-intro";
 import AvatarFigure from "@/components/custom/avatar-figure";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import PageLoader from "@/components/custom/page-loader";
 import { ThemeToggle } from "@/components/custom/theme-toggle";
 import { formatStat } from "@/lib/portfolio-motion";
@@ -39,49 +40,31 @@ export default function HomePage() {
       <PageLoader />
         <ScrollProgressBar />
         <PortfolioMenu />
-        <ThemeToggle className="fixed top-6 right-[112px] z-50 rounded-full sm:top-8 sm:right-[132px]" />
+        <ThemeToggle className="fixed top-6 right-[112px] z-50 rounded-full sm:top-8 sm:right-[132px] md:right-8" />
 
-        {/* HERO — felt avatar on a full-bleed cyan card */}
-        <section className="relative z-1 mx-auto max-w-[1220px] px-6 pt-[92px] sm:pt-[104px] md:px-12">
-          <div
-            className="relative flex flex-col overflow-hidden rounded-[28px] shadow-[var(--portfolio-shadow)] md:min-h-[min(calc(100svh-140px),660px)] md:flex-row md:items-stretch"
-            style={{ background: "linear-gradient(180deg, #00a5c4 0%, #00a6c5 55%, #00a7c5 100%)", color: "#fff" }}
-          >
-            {/* soft studio light, sits over the avatar too so both share one surface */}
-            <div
-              className="pointer-events-none absolute inset-0 z-[2]"
-              style={{ background: "radial-gradient(ellipse 70% 60% at 72% 30%, rgba(255,255,255,0.10), transparent 60%), radial-gradient(ellipse 80% 70% at 0% 100%, rgba(0,40,60,0.28), transparent 70%)" }}
-            />
-            <div className="relative z-[3] flex flex-1 flex-col justify-center px-7 pt-6 pb-10 md:py-14 md:pr-4 md:pl-12">
-              <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[14px] font-medium text-white">
-                <span className="h-2 w-2 rounded-full" style={{ background: "var(--portfolio-blush)" }} />
-                Senior Software Engineer in Pune, India
-              </div>
-              <h1 className="font-heading mb-6 animate-[fadeUp_0.7s_ease_both] text-[15vw] leading-[0.9] font-extrabold tracking-[-0.035em] hero-on-card sm:text-[11vw] md:text-[7vw] xl:text-[96px]">
-                Muskan
-                <br />
-                Dawar
-              </h1>
-              <p className="mb-2 text-[18px] font-medium text-white/80">Hey, glad you stopped by.</p>
-              <p className="mb-8 max-w-[460px] text-[22px] leading-[1.35] font-semibold sm:text-[26px]">
-                I build fast React &amp; Next.js products and LLM-powered features. What are we building?
-              </p>
-              <div className="flex flex-col items-start gap-5">
-                <a
-                  href="#projects"
-                  className="rounded-full bg-white px-7 py-3.5 text-[16px] font-bold text-[#063b45] shadow-[0_10px_28px_-10px_rgba(0,30,40,0.6)] transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  See my work
-                </a>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-semibold text-white/90">
-                  <a href="#experience" className="underline-offset-4 hover:underline">Experience</a>
-                  <a href="/Muskan-Dawar-Resume.pdf" download className="underline-offset-4 hover:underline">Resume (PDF)</a>
-                  <a href={`mailto:${contactInfo.email}`} className="underline-offset-4 hover:underline">{contactInfo.email}</a>
-                </div>
+        {/* HERO — avatar centred as the backdrop; huge name and the intro line layered over her */}
+        <section className="relative z-1 mx-auto max-w-[1220px] px-6 pt-[96px] sm:pt-[108px] md:px-12">
+          <div className="relative flex h-[min(calc(100svh-96px),820px)] min-h-[560px] flex-col items-center justify-end pb-[6vh] text-center">
+            <div className="pointer-events-none absolute inset-0 z-0">
+              <div
+                className="absolute top-[4%] left-1/2 aspect-square w-[min(90vw,620px)] -translate-x-1/2 rounded-full opacity-45 blur-[90px]"
+                style={{ background: "var(--portfolio-cyan)" }}
+              />
+              {/* mask on a plain wrapper: on the 3D avatar layer itself it leaves a hairline at the bottom edge */}
+              <div className="absolute top-0 left-1/2 h-[92%] -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,#000_58%,transparent_88%),linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)]">
+                <AvatarFigure src="/avatar-cutout.webp" className="h-full" />
               </div>
             </div>
-            <div className="relative z-[1] order-first mx-auto mt-6 h-[42vh] max-h-[460px] w-full md:order-none md:mx-0 md:mt-0 md:h-auto md:max-h-none md:w-[44%] md:self-stretch">
-              <AvatarFigure className="absolute -bottom-3 left-1/2 h-full -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,transparent,#000_9%,#000_80%,transparent),linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)] md:h-[95%] md:[mask-image:linear-gradient(180deg,transparent,#000_9%),linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent)]" />
+
+            <div className="relative z-[2] flex flex-col items-center">
+              <h1 className="font-heading animate-[fadeUp_0.7s_ease_both] text-[19vw] leading-[0.85] font-extrabold tracking-[-0.045em] uppercase md:text-[min(10.8vw,136px)] md:whitespace-nowrap">
+                Muskan{" "}
+                <span className="max-md:block" style={{ color: "var(--portfolio-accent)" }}>Dawar</span>
+              </h1>
+              <p className="mt-5 max-w-[560px] text-[19px] leading-[1.45] font-semibold sm:text-[22px]">
+                I build fast React &amp; Next.js products and LLM-powered features.{" "}
+                <span style={{ color: "var(--portfolio-muted)" }}>What are we building?</span>
+              </p>
             </div>
           </div>
         </section>
@@ -172,37 +155,56 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CONTACT — bookends the hero: same cyan card, same avatar */}
+        {/* CONTACT — themed card (same surface as About/Education); waving avatar right, cyan only as accent */}
         <section id="contact" className="relative z-1 mx-auto max-w-[1220px] px-6 pt-[70px] pb-6 md:px-12">
-          <div
-            className="relative flex flex-col-reverse items-center overflow-hidden rounded-[28px] text-white shadow-[var(--portfolio-shadow)] md:flex-row md:items-stretch"
-            style={{ background: "linear-gradient(180deg, #00a5c4 0%, #00a6c5 55%, #00a7c5 100%)" }}
-          >
+          <div className="felt-card relative flex flex-col-reverse items-center overflow-hidden md:flex-row md:items-stretch">
             <div className="relative z-[2] flex flex-1 flex-col justify-center px-7 pt-4 pb-12 md:py-16 md:pr-4 md:pl-12">
-              <h2 className="hero-on-card font-heading mb-4 text-[44px] leading-[1.02] font-extrabold sm:text-[56px]">
-                Let&apos;s build something.
+              <h2 className="font-heading mb-4 text-[44px] leading-[1.02] font-extrabold tracking-[-0.03em] sm:text-[60px]">
+                Let&apos;s build <span style={{ color: "var(--portfolio-accent)" }}>something.</span>
               </h2>
-              <p className="mb-8 max-w-[480px] text-[18px] leading-[1.6] text-white/85">
+              <p className="mb-8 max-w-[480px] text-[18px] leading-[1.6]" style={{ color: "var(--portfolio-muted)" }}>
                 Hiring, starting a project, or just curious how something works? Send me a note. I reply within a day or two.
               </p>
-              <div className="flex max-w-[560px] flex-wrap gap-2.5">
-                <a href={`mailto:${contactInfo.email}`} className="rounded-full bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#063b45] shadow-[0_6px_20px_-8px_rgba(0,30,40,0.5)] transition-transform duration-200 hover:-translate-y-0.5">
-                  Email {contactInfo.email}
-                </a>
-                <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#063b45] shadow-[0_6px_20px_-8px_rgba(0,30,40,0.5)] transition-transform duration-200 hover:-translate-y-0.5">
-                  LinkedIn
-                </a>
-                <a href={contactInfo.github} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#063b45] shadow-[0_6px_20px_-8px_rgba(0,30,40,0.5)] transition-transform duration-200 hover:-translate-y-0.5">
-                  GitHub
-                </a>
-                <a href={`tel:${contactInfo.phoneHref}`} className="rounded-full border border-white/60 px-5 py-2.5 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-white/10">
-                  Call {contactInfo.phone}
-                </a>
+              {/* icon-only links: email and number stay out of the visible page text */}
+              <div className="flex flex-wrap gap-3">
+                {[
+                  { href: `mailto:${contactInfo.email}`, label: "Email me", Icon: Mail, external: false },
+                  { href: contactInfo.linkedin, label: "LinkedIn", Icon: Linkedin, external: true },
+                  { href: contactInfo.github, label: "GitHub", Icon: Github, external: true },
+                  { href: `tel:${contactInfo.phoneHref}`, label: "Call me", Icon: Phone, external: false },
+                ].map(({ href, label, Icon, external }, i) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="grid h-14 w-14 place-items-center rounded-full transition-transform duration-200 hover:-translate-y-0.5"
+                    style={
+                      i === 0
+                        ? { background: "var(--portfolio-cyan)", color: "#fff", boxShadow: "0 10px 28px -10px rgba(0,120,140,0.7)" }
+                        : { background: "var(--portfolio-chip)", color: "var(--portfolio-chip-fg)" }
+                    }
+                  >
+                    <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
+                  </a>
+                ))}
               </div>
-              <div className="mt-8 text-[14px] text-white/70">Based in {contactInfo.location}</div>
+              <div className="mt-8 text-[14px]" style={{ color: "var(--portfolio-muted)" }}>Based in {contactInfo.location}</div>
             </div>
-            <div className="relative h-[340px] w-full md:h-auto md:w-[38%]">
-              <AvatarFigure className="absolute -bottom-3 left-1/2 h-full -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,transparent,#000_10%),linear-gradient(90deg,transparent,#000_18%,#000_82%,transparent)] md:h-[92%]" />
+            <div className="relative h-[360px] w-full md:h-auto md:min-h-[460px] md:w-[40%]">
+              <div
+                className="pointer-events-none absolute top-[12%] left-1/2 aspect-square w-[80%] -translate-x-1/2 rounded-full opacity-40 blur-[70px]"
+                style={{ background: "var(--portfolio-cyan)" }}
+              />
+              {/* waving pose (Canva image-to-image from avatar.jpg), cut out; light right fade: the hand nearly touches that edge.
+                  bottom-3: flush with the card's rounded clip, Chrome draws a 1px seam under it */}
+              <div className="absolute bottom-3 left-1/2 h-full -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,#000_78%,transparent_95%),linear-gradient(90deg,transparent,#000_14%,#000_99%,transparent)] md:h-[94%]">
+                <div className="avatar-breathe h-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/avatar-wave.webp" alt="" aria-hidden className="h-full w-auto max-w-none select-none" draggable={false} />
+                </div>
+              </div>
             </div>
           </div>
         </section>
