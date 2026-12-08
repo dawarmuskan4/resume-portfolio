@@ -13,6 +13,7 @@ import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import PageLoader from "@/components/custom/page-loader";
 import { ThemeToggle } from "@/components/custom/theme-toggle";
 import { formatStat } from "@/lib/portfolio-motion";
+import { personJsonLd } from "@/lib/seo";
 import {
   statTargets,
   experience,
@@ -37,6 +38,8 @@ export default function HomePage() {
       className={`${display.variable} ${playfair.variable} ${jetbrainsMono.variable} relative min-h-screen overflow-x-clip`}
       style={{ background: "var(--portfolio-bg)", color: "var(--portfolio-fg)" }}
     >
+      {/* structured data for search and answer engines (Person / ProfilePage) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
       <PageLoader />
         <ScrollProgressBar />
         <PortfolioMenu />
