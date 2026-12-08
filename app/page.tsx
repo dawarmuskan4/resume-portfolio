@@ -13,7 +13,6 @@ import PageLoader from "@/components/custom/page-loader";
 import { ThemeToggle } from "@/components/custom/theme-toggle";
 import { formatStat } from "@/lib/portfolio-motion";
 import {
-  heroParagraph,
   statTargets,
   experience,
   projects,
@@ -43,9 +42,9 @@ export default function HomePage() {
         <ThemeToggle className="fixed top-6 right-[112px] z-50 rounded-full sm:top-8 sm:right-[132px]" />
 
         {/* HERO — felt avatar on a full-bleed cyan card */}
-        <section className="relative z-1 px-3 pt-[92px] pb-6 sm:px-5 sm:pt-[104px]">
+        <section className="relative z-1 mx-auto max-w-[1220px] px-6 pt-[92px] sm:pt-[104px] md:px-12">
           <div
-            className="relative mx-auto flex min-h-[calc(100svh-128px)] max-w-[1480px] flex-col overflow-hidden rounded-[28px] md:flex-row md:items-stretch"
+            className="relative flex flex-col overflow-hidden rounded-[28px] shadow-[var(--portfolio-shadow)] md:min-h-[min(calc(100svh-140px),660px)] md:flex-row md:items-stretch"
             style={{ background: "linear-gradient(180deg, #00a5c4 0%, #00a6c5 55%, #00a7c5 100%)", color: "#fff" }}
           >
             {/* soft studio light, sits over the avatar too so both share one surface */}
@@ -53,12 +52,12 @@ export default function HomePage() {
               className="pointer-events-none absolute inset-0 z-[2]"
               style={{ background: "radial-gradient(ellipse 70% 60% at 72% 30%, rgba(255,255,255,0.10), transparent 60%), radial-gradient(ellipse 80% 70% at 0% 100%, rgba(0,40,60,0.28), transparent 70%)" }}
             />
-            <div className="relative z-[3] flex flex-1 flex-col justify-center px-7 pt-6 pb-10 md:px-14 md:py-16">
+            <div className="relative z-[3] flex flex-1 flex-col justify-center px-7 pt-6 pb-10 md:py-14 md:pr-4 md:pl-12">
               <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[14px] font-medium text-white">
                 <span className="h-2 w-2 rounded-full" style={{ background: "var(--portfolio-blush)" }} />
                 Senior Software Engineer in Pune, India
               </div>
-              <h1 className="font-heading mb-6 animate-[fadeUp_0.7s_ease_both] text-[15vw] leading-[0.9] font-extrabold tracking-[-0.035em] hero-on-card sm:text-[11vw] md:text-[7.4vw] xl:text-[112px]">
+              <h1 className="font-heading mb-6 animate-[fadeUp_0.7s_ease_both] text-[15vw] leading-[0.9] font-extrabold tracking-[-0.035em] hero-on-card sm:text-[11vw] md:text-[7vw] xl:text-[96px]">
                 Muskan
                 <br />
                 Dawar
@@ -67,31 +66,22 @@ export default function HomePage() {
               <p className="mb-8 max-w-[460px] text-[22px] leading-[1.35] font-semibold sm:text-[26px]">
                 I build fast React &amp; Next.js products and LLM-powered features. What are we building?
               </p>
-              <div className="flex max-w-[520px] flex-wrap gap-2.5">
-                {[
-                  { label: "See my work", href: "#projects" },
-                  { label: "Where I've worked", href: "#experience" },
-                  { label: "Grab my resume", href: "/Muskan-Dawar-Resume.pdf", download: true },
-                ].map((b) => (
-                  <a
-                    key={b.label}
-                    href={b.href}
-                    download={b.download ? "" : undefined}
-                    className="rounded-full bg-white px-5 py-2.5 text-[14.5px] font-semibold text-[#063b45] shadow-[0_6px_20px_-8px_rgba(0,30,40,0.5)] transition-transform duration-200 hover:-translate-y-0.5"
-                  >
-                    {b.label}
-                  </a>
-                ))}
+              <div className="flex flex-col items-start gap-5">
                 <a
-                  href={`mailto:${contactInfo.email}`}
-                  className="rounded-full border border-white/60 px-5 py-2.5 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-white/10"
+                  href="#projects"
+                  className="rounded-full bg-white px-7 py-3.5 text-[16px] font-bold text-[#063b45] shadow-[0_10px_28px_-10px_rgba(0,30,40,0.6)] transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  Say hello: <span className="underline underline-offset-2">{contactInfo.email}</span>
+                  See my work
                 </a>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-semibold text-white/90">
+                  <a href="#experience" className="underline-offset-4 hover:underline">Experience</a>
+                  <a href="/Muskan-Dawar-Resume.pdf" download className="underline-offset-4 hover:underline">Resume (PDF)</a>
+                  <a href={`mailto:${contactInfo.email}`} className="underline-offset-4 hover:underline">{contactInfo.email}</a>
+                </div>
               </div>
             </div>
-            <div className="relative z-[1] order-first mx-auto mt-6 h-[42vh] max-h-[460px] w-full md:order-none md:mx-0 md:mt-0 md:h-auto md:max-h-none md:w-[46%] md:self-stretch">
-              <AvatarFigure className="absolute -bottom-3 left-1/2 h-full -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,transparent,#000_9%,#000_80%,transparent),linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)] md:h-[95%] md:[mask-image:linear-gradient(180deg,transparent,#000_9%),linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)]" />
+            <div className="relative z-[1] order-first mx-auto mt-6 h-[42vh] max-h-[460px] w-full md:order-none md:mx-0 md:mt-0 md:h-auto md:max-h-none md:w-[44%] md:self-stretch">
+              <AvatarFigure className="absolute -bottom-3 left-1/2 h-full -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,transparent,#000_9%,#000_80%,transparent),linear-gradient(90deg,transparent,#000_5%,#000_95%,transparent)] md:h-[95%] md:[mask-image:linear-gradient(180deg,transparent,#000_9%),linear-gradient(90deg,transparent,#000_16%,#000_84%,transparent)]" />
             </div>
           </div>
         </section>
@@ -100,9 +90,22 @@ export default function HomePage() {
         <section id="about" className="relative z-1 mx-auto max-w-[1220px] px-6 pt-[110px] pb-[70px] md:px-12">
           <SectionIntro title="About me" />
           <div className="grid items-start gap-10 md:grid-cols-[1.4fr_0.6fr] md:gap-14">
-            <p className="max-w-[640px] text-[19px] leading-[1.7]" style={{ opacity: 0.86 }}>
-              {heroParagraph}
-            </p>
+            <div className="flex max-w-[640px] flex-col gap-5 text-[18px] leading-[1.7]" style={{ opacity: 0.88 }}>
+              <p className="font-heading text-[26px] leading-[1.3] font-bold" style={{ opacity: 1 }}>
+                I care about the parts of front-end work users never see: state that stays predictable, screens that load
+                fast, and components a team can reuse without asking me how they work.
+              </p>
+              <p>
+                Most of my work has been in small teams, owning the front end from start to finish: two mobile apps and
+                three web apps at Anervea, cross-platform React Native apps at United We Care, and now a large
+                micro-frontend platform at Zensar.
+              </p>
+              <p>
+                Lately that includes LLM features: multi-agent setups with SQL and RAG agents that let people ask
+                questions of their own data. I judge the work by what changes for users, like cutting re-renders by about
+                80% or taking an API call from 2 seconds to 300ms.
+              </p>
+            </div>
             <div className="felt-card flex flex-col gap-6 p-7">
               {(["years", "users", "rerender"] as const).map((key) => (
                 <div key={key}>
@@ -170,13 +173,13 @@ export default function HomePage() {
         </section>
 
         {/* CONTACT — bookends the hero: same cyan card, same avatar */}
-        <section id="contact" className="relative z-1 px-3 pt-[70px] pb-6 sm:px-5">
+        <section id="contact" className="relative z-1 mx-auto max-w-[1220px] px-6 pt-[70px] pb-6 md:px-12">
           <div
-            className="relative mx-auto flex max-w-[1480px] flex-col-reverse items-center overflow-hidden rounded-[28px] text-white md:flex-row md:items-stretch"
+            className="relative flex flex-col-reverse items-center overflow-hidden rounded-[28px] text-white shadow-[var(--portfolio-shadow)] md:flex-row md:items-stretch"
             style={{ background: "linear-gradient(180deg, #00a5c4 0%, #00a6c5 55%, #00a7c5 100%)" }}
           >
-            <div className="relative z-[2] flex flex-1 flex-col justify-center px-7 pt-4 pb-12 md:px-14 md:py-20">
-              <h2 className="hero-on-card font-heading mb-4 text-[44px] leading-[1.02] font-extrabold sm:text-[64px]">
+            <div className="relative z-[2] flex flex-1 flex-col justify-center px-7 pt-4 pb-12 md:py-16 md:pr-4 md:pl-12">
+              <h2 className="hero-on-card font-heading mb-4 text-[44px] leading-[1.02] font-extrabold sm:text-[56px]">
                 Let&apos;s build something.
               </h2>
               <p className="mb-8 max-w-[480px] text-[18px] leading-[1.6] text-white/85">
@@ -199,7 +202,7 @@ export default function HomePage() {
               <div className="mt-8 text-[14px] text-white/70">Based in {contactInfo.location}</div>
             </div>
             <div className="relative h-[340px] w-full md:h-auto md:w-[38%]">
-              <AvatarFigure className="absolute -bottom-3 left-1/2 h-full -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,transparent,#000_10%),linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] md:h-[92%]" />
+              <AvatarFigure className="absolute -bottom-3 left-1/2 h-full -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(180deg,transparent,#000_10%),linear-gradient(90deg,transparent,#000_18%,#000_82%,transparent)] md:h-[92%]" />
             </div>
           </div>
         </section>

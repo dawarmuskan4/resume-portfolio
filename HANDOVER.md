@@ -1,55 +1,59 @@
-# Portfolio Handover — 2026-12-04
+# Portfolio Handover — 2026-12-08
 
-Owner: Muskan Dawar. Next.js 15 portfolio (`Resume-Template`). Home page is `app/page.tsx`; all copy lives in `lib/portfolio-content.ts`.
+Owner: Muskan Dawar. Next.js 15 + React 19 + Tailwind v4 portfolio. Home page: `app/page.tsx`. All copy: `lib/portfolio-content.ts`. Styles/tokens: `app/globals.css`.
 
-## Branch state
+Dev server: `npm run dev` → http://localhost:3000. Theme stored in localStorage `portfolio-theme-v2` (default dark).
+
+## Branches
 
 | Branch | State |
 |---|---|
-| `master` | Pushed to GitHub at `d045322`. Has all **content** updates. Pushing `master` may trigger a deploy. |
-| `design-dark` | Branched from `master`. Has all **design** work, **uncommitted** (9 modified files plus untracked `components/custom/mosaic-portrait.tsx` and `public/portrait.jpg`). |
-| `content-update` (remote) | Same commit as an older `master`; can be deleted. |
-| `git stash@{0}` | Old "design-v2" work (Marcus/Bennet template, resume PDF, zip, `docs/`). Kept, not needed. |
+| `animated-avatar` | **Current. Everything committed.** Not pushed. |
+| `design-dark` | Pushed (`af47c42`). Older colour-dot pixel-portrait design, kept as fallback. |
+| `master` | Pushed (`d045322`). Content only. **Pushing master may deploy — ask first.** |
+| `content-update` (remote), `stash@{0}` | Old, not needed. |
 
-Dev server: `npm run dev` → http://localhost:3000. Theme is stored in localStorage key `portfolio-theme-v2` (default dark).
+## Page today (`animated-avatar`)
 
-## Done — content (on `master`)
+All sections share one column: `mx-auto max-w-[1220px] px-6 md:px-12`. Cards use `.felt-card` (28px radius, `--portfolio-shadow`).
 
-- Experience: Zensar Technologies, Senior Software Engineer, Nov 2026 – Present (client name removed — must not be shown). Anervea Data Labs, Jul 2025 – Nov 2026. United We Care.
-- Projects in 3 groups via a `group` field: Independent (Clinical Trial Matching Agent, BudgetApp, Talk to Docx), Anervea (AlfaTRx, SETHI, Tattvan), United We Care (UWC App with Stella AI Chatbot, Programs Web App, Community PWA).
-- Skills: 5 groups from the resume, plus Storybook, micro-frontends, ARC UI and Open UI.
-- Hero summary from the resume, 3+ years stat, hero titles start with "Senior Software Engineer".
+- **Hero:** cyan card (`#00a5c4`) in the content column, max ~660px tall. Pill "Senior Software Engineer in Pune, India", name, greeting, "See my work" button, text links (Experience, Resume PDF, email). Avatar right (top on mobile).
+- **Avatar** (`components/custom/avatar-figure.tsx`, `public/avatar.jpg` 1024×1280, ~335KB): AI-generated 3D render. Head turns and eyes follow the cursor, body breathes, **no blinking**. Eye positions live in `EYES` — re-measure if the image changes. Side fades come from mask-image on the `AvatarFigure` className in `page.tsx`.
+- **About:** lead line + two paragraphs; stats card (3+ years, 3,000+ users, ~80% fewer re-renders).
+- **Experience** (`experience-timeline.tsx`): static single column, dates rail with line + dots. No animation (owner found it hindering).
+- **Projects** (`portfolio-projects-grid.tsx`): **photo-stack carousel.** Active card in front; others peek left/right, tilted, blurred. Loops forever. Autoplays every 5s (`AUTO_MS`); pauses on hover, focus, drag, off-screen (IntersectionObserver), reduced motion. Navigate by dragging/swiping the card, trackpad horizontal swipe, clicking a peeking card, arrows, dots (active dot fills as a timer). Card = "photograph": cyan print with name/subtitle/company/stat, caption with description, tags, live link. Non-active card contents are `inert` (on an inner div, so the card itself still takes clicks).
+- **Projects list:** 6 — Clinical Trial Agent, BudgetApp, AlfaTRx, SETHI, UWC App, UWC Community. Removed on owner's OK: Talk to Docx, Tattvan, UWC Programs. Optional `stat` field per project drives the badge.
+- **Skills** (`portfolio-toolkit-grid.tsx`): one endless line of small pills inside a felt card; each group led by its name in muted text; duplicates skipped; hover pauses; reduced motion → static, scrollable.
+- **Education:** felt card. **Contact:** cyan card in the content column with avatar, email/LinkedIn/GitHub/call pills.
+- **Loader:** original 1.2s count.
 
-## Done — design (on `design-dark`, uncommitted)
+## Owner preferences
 
-Inspired by a motionsites.ai template (dark, silver-gradient headings, pill buttons, stacked cards).
+- **Rejected:** speech-bubble intros, skill cards, multi-row big-type skills marquee, loose (uncontained) skills line, project tabs/cards grid, project index list with hover sweep, cartoon avatar, photoreal stranger headshot, scroll-hijacking reveal/auto-scroll, slow 3.6s loader, pink/purple, line-art portrait, glowing cut-out photo, tile outlines, full-bleed hero/contact wider than the content column.
+- **Likes:** cyan brand, cursor-following avatar eyes, things that move on their own but stay out of the way (marquee, autoplay carousel), photo-stack carousel driven by the card itself.
+- Project screenshots: skipped for now.
 
-- **Theme** (`app/globals.css`, `app/layout.tsx`): dark default (black, cyan accent `#3ddcf2`, cyan→green pill). Light option (off-white `#f6f5f2`, teal accent `#0e7490`). Gradient headings in both. System theme disabled. Toggle moved next to MENU, top-right.
-- **Hero**: pixelated portrait of Muskan on the right (`components/custom/mosaic-portrait.tsx`, photo at `public/portrait.jpg`). 128 colour dots across, local-contrast sharpening. Tiles fly in, lean from the cursor and scatter on scroll. Faint behind the text on narrow screens.
-- **Alignment**: hero container is 1220px, the same as other sections.
-- **Projects** (`portfolio-projects-grid.tsx`): stacked sticky numbered cards per group; "Live project" pill when there is a link.
-- **Experience** (`experience-timeline.tsx`): entries reveal one by one with a slow eased auto-scroll (1.4s fade, 1.6s scroll).
-- **Loader** (`page-loader.tsx`): back to the original 1.2s linear count (slow 3.6s version removed).
-- **Skills** (`portfolio-toolkit-grid.tsx`): numbered full-width rows.
-- **Education**: own section 05; Contact is 06, with icons in one row on the right and new copy.
+## Avatar notes
 
-## Fixed — portrait sometimes not drawn (2026-12-04)
+Figma `generate_image` is text-only: every avatar is an invented face matched by description. For a real likeness, the owner must link Figma Weave (`https://app.weavy.ai/connect/figma?fuid=870906020200227458`), then use image-to-image with `public/portrait.jpg`. Weave costs credits: quote and get approval. The long hair reaches the image edges, so it blurs slightly into the cyan; a render with more background around the hair would fix it.
 
-Cause: dev-only feedback loop. Playwright MCP writes console logs into `.playwright-mcp/`; the Next dev watcher saw each write, recompiled (115 times in 8s), and each hot reload killed the portrait effect mid-setup. Fix: `next.config.ts` ignores `.playwright-mcp/` in dev, and the folder is in `.gitignore`. Real visitors were never affected. The canvas also redraws on its own size changes (ResizeObserver) now.
+## Next steps
 
-Portrait now: photo colours (not greyscale), 128 columns, round dots; separate tone curves for dark and light themes.
+1. **Menu links:** menu has Home/About/Work/Contact only; add Experience, Skills, Education (`components/custom/portfolio-menu.tsx`). Menu overlay is still the older style.
+2. **Contact avatar:** second pose instead of reusing the hero image.
+3. **Image weight:** `avatar.jpg` loads twice; consider WebP / `next/image`.
+4. **Mobile pass** on About, Education, Contact.
+5. **Content:** Anervea experience bullets are old; BudgetApp stack differs from LinkedIn (Supabase/Groq vs MongoDB/Gemini Live) — ask; confirm About copy and project stat labels (written by Claude).
+6. Optional: drop the loader.
+7. **Ship:** owner decides on merging `animated-avatar` → `master` (may deploy).
 
-## Other open items
+## Testing gotchas
 
-- Anervea **experience bullets** are old; rewrite from the SETHI/AlfaTRx/Tattvan resume bullets.
-- `formatStat` (`lib/portfolio-motion.ts`) shows "3.0+"; should show "3+".
-- BudgetApp stack differs between portfolio (Supabase/Groq) and LinkedIn (MongoDB/Gemini Live). Ask which is right.
-- Menu has no links for Experience, Skills or Education.
-- Check the rest of the page in light theme (only the hero was checked).
-- Rename `mosaic-portrait.tsx` if desired; delete the remote `content-update` branch.
+- Playwright MCP writes into `.playwright-mcp/`; it is ignored by the dev watcher (`next.config.ts`) and git. Without that, dev recompiles in a loop.
+- After an edit the first load may be a hot reload; reload before judging, and don't run timing tests (autoplay) across an edit.
+- Screenshot a section: `scrollTo` its `#id` offset, wait ~1s. Check carousel state via the slide whose inner div is not `[inert]`.
 
-## How to ship design
+## Rules
 
-1. Fix the portrait bug.
-2. Commit on `design-dark`, including `public/portrait.jpg` and `mosaic-portrait.tsx`.
-3. Merge into `master` and push only after the owner says so (it may deploy).
+- Never show the Zensar client name.
+- Ask before pushing `master`. Commit only when asked.

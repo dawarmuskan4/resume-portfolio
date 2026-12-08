@@ -224,6 +224,15 @@
   }
 }
 
+@keyframes dotFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;

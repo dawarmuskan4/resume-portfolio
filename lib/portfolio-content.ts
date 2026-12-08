@@ -14,6 +14,8 @@ export type ProjectEntry = {
   flagship: boolean;
   group: "Independent" | "Anervea Data Labs" | "United We Care";
   link?: string;
+  /** headline number shown on the card; taken from the description */
+  stat?: { value: string; label: string };
 };
 
 export type ToolkitGroup = {
@@ -71,6 +73,7 @@ export const projects: ProjectEntry[] = [
   {
     kicker: "Research project",
     title: "Clinical Trial Matching Agent",
+    stat: { value: "79%", label: "F1 on the TREC 2021 benchmark" },
     description:
       "AI agent that matches cancer patients to ~2,300 lung cancer trials using hybrid vector + keyword retrieval, checking each eligibility rule as pass, fail or unknown. Every verdict cites the exact sentence in the patient note, scoring 79% F1 on the TREC 2021 benchmark.",
     tags: ["LangGraph", "RAG", "FastAPI", "pgvector", "Next.js"],
@@ -87,17 +90,9 @@ export const projects: ProjectEntry[] = [
     group: "Independent",
   },
   {
-    kicker: "Independent project",
-    title: "Talk to Docx — Agentic Document Q&A System",
-    description:
-      "Dual-pipeline query router that sends tabular questions to a code-generation-and-validation pipeline and unstructured ones to vector retrieval. Supports .xlsx, .pdf, .docx, .txt and .json, with per-conversation and long-term session memory.",
-    tags: ["LLM agents", "RAG", "Embeddings", "Python"],
-    flagship: true,
-    group: "Independent",
-  },
-  {
     kicker: "Anervea Data Labs",
     title: "AlfaTRx — Biopharma Analytics AI Chatbot",
+    stat: { value: "2s → 300ms", label: "API latency" },
     description:
       "Built across the stack: backend APIs and LLM pipelines that turn natural-language queries into dynamic Highcharts analytics, plus the React Native app used by 3,000+ pharma field reps. Cut API latency from 2s to 300ms with TanStack Query and redesigned the chat experience around user-psychology principles.",
     tags: ["React Native", "TanStack Query", "LLM pipelines", "Highcharts"],
@@ -107,6 +102,7 @@ export const projects: ProjectEntry[] = [
   {
     kicker: "Anervea Data Labs",
     title: "SETHI — Global Expert Recruitment & Interview Platform",
+    stat: { value: "5", label: "user roles with access control" },
     description:
       "Built role-based access control across the stack for 5 user roles, plus the interview room's frontend: a precheck-to-room state machine, a participant connection hook and a live video tile grid. Also built project, expert-shortlisting and call-scheduling workflows.",
     tags: ["React", "RBAC", "REST", "WebRTC video"],
@@ -115,17 +111,9 @@ export const projects: ProjectEntry[] = [
     link: "https://sethi.grgonline.com",
   },
   {
-    kicker: "Anervea Data Labs",
-    title: "Tattvan — E-Clinic Platform for Rural Areas",
-    description:
-      "Online clinic platform that connects rural patients to doctors. Built the admin dashboard and frontend with Next.js, TypeScript and Tailwind CSS, using TanStack Query for server data and Redux for state.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Redux"],
-    flagship: true,
-    group: "Anervea Data Labs",
-  },
-  {
     kicker: "United We Care",
     title: "UWC App with Stella AI Chatbot",
+    stat: { value: "50%", label: "faster load times" },
     description:
       "Cross-platform React Native app with AI-powered chat, content suggestions, and expert booking in one place. Real-time data visualizations with GenAI-powered insights, with load times improved by 50% via code splitting and lazy loading.",
     tags: ["React Native", "GenAI", "Firebase", "Zustand"],
@@ -135,17 +123,8 @@ export const projects: ProjectEntry[] = [
   },
   {
     kicker: "Web",
-    title: "UWC Programs Web App",
-    description:
-      "Mental-health learning platform with 25+ self-paced programs, built with Next.js, TypeScript, Tailwind CSS and shadcn/ui, with Zustand managing filter and program state. Category and free/paid filters help users find the right program for stress, anxiety, burnout, grief and more.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Zustand"],
-    flagship: true,
-    group: "United We Care",
-    link: "https://programs.unitedwecare.com/",
-  },
-  {
-    kicker: "Web",
     title: "UWC Community PWA Web App",
+    stat: { value: "3", label: "engineers led" },
     description:
       "Led a team of 3 to build a community PWA where mental-health professionals connect across clubs and categories, using Next.js, TypeScript, Tailwind CSS and shadcn/ui, with Zustand for state management.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Zustand"],
