@@ -1,7 +1,7 @@
 import { contactInfo, education, experience, toolkitGroups } from "@/lib/portfolio-content";
 
 // Canonical origin. Set NEXT_PUBLIC_SITE_URL when a custom domain is added.
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://resume-portfolio-olive-six.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://muskan-dawar.vercel.app").replace(/\/$/, "");
 
 export const SITE_NAME = "Muskan Dawar";
 export const SITE_TITLE = "Muskan Dawar — Senior Software Engineer (React, Next.js & AI)";
